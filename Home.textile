@@ -114,7 +114,22 @@ h3. p2ex-hacks-wikipedialink
 ユーザ設定で機能選択できる。
 ベースはp2ex-sf。
 
+h3. p2ex-hacks-dat
+
+* p2本家から最新のDAT取得失敗時の確認処理を移植。待ち時間が軽減された。
+* 目的のスレがDAT落ちしていて、さらにローカルにもDATが無かった場合、1と最終レスを表示するようにした
+
 h2. p2ex-pluswiki-hack
+* DAT取得プラグイン
+各種DAT保管サイトからDATを取得
+* リンクプラグイン
+YouTube・ニコニコ動画等のリンクプラグインを汎用化したもの
+* 置換画像URL
+JaneStyleのImageViewURLReplace.datとほぼ同じ(ImageCache2が必要)
+* 置換ワード
+レスの内容の置換+変数展開
+* imepita対応
+imepitaにおいて403エラーが出たら取得できるまで繰り返す
 
 p2ex-pluswiki(p2ex-nightly-1.7.xの途中からフォーク)をunpushが伸ばしたもの。
 +Wikiパッチに手直しやハックを加えた状態。
