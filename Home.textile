@@ -28,5 +28,21 @@ h3. p2ex-pluslive
 
 +Liveパッチ。p2ex-nightly-1.7.xの途中からフォーク。
 
+h3. p2ex-nightly-master
 
+p2_1xのfor v1.7.27から無理やり分岐。1.8.9 ベース化の途中で停止。
 
+----
+本家
+
+h3. p2_1x-rel-1.8.13
+
+rep2_v1_8_13.zip
+
+h3. p2_1x-rel-1.8.14
+
+rep2_v1_8_14.zip
+
+h3. p2_1x-ic2
+
+part40の932がrep2-1.8.14にImageCache2を移植してみたバージョン
