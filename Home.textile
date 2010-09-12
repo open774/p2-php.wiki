@@ -1,1 +1,28 @@
 h1. Welcome to the p2-php wiki!
+
+h2. ブランチの説明
+
+h3. master
+
+p2ex-pluswiki-hackにp2ex-nightly-hackをmergeしてさらに伸ばしたもの
+
+h3. p2ex-nightly-1.7.x
+
+rskがスレで公開したもの。rep2-1.7.xベース。
+
+h3. p2ex-nightly-hack
+
+p2ex-nightly-1.7.xをunpushが伸ばしたもの。
+
+h3. p2ex-pluswiki
+
++Wikiパッチ。p2ex-nightly-1.7.xの途中からフォーク。
+
+h3. p2ex-pluswiki-hack
+
+p2ex-pluswikiをunpushが伸ばしたもの。
+
+
+
+
+
