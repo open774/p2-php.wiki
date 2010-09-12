@@ -2,22 +2,123 @@ h1. Welcome to the p2-php wiki!
 
 h1. ブランチの説明
 
-h3. master
-
-p2ex-pluswiki-hackにp2ex-nightly-hackをmergeしてさらに伸ばしたもの
-
-rsk版最新(p2ex-sf)＋俺変更(p2ex-nightly-hack)＋+Wikiパッチ(p2ex-pluswiki-hack)でマージしていくつもりのブランチ。
-
-h3. p2ex-sf
+h2. p2ex-sf
 
 http://svn.sourceforge.jp/svnroot/p2-php/p2ex/trunkのミラー
 
-h3. p2ex-nightly-hack
+h2. master
 
-p2ex-nightly-1.7.xをunpushが伸ばしたもの。
-途中からはp2ex-nightly-1.7.xの代わりにp2ex-sfからマージしています。
+以下の p2ex-hacks と p2ex-pluswiki-hack をマージしたもの。
+rsk版最新(p2ex-sf)＋俺変更(p2ex-hacks)＋+Wikiパッチ(p2ex-pluswiki-hack)でマージしていくつもりのブランチ。
 
-rsk版最新に俺変更で追いかけるつもりのブランチ。
+以前は p2ex-nightly-hack からもマージしていたので以前のコミットが入り交じっていてやばい。
+
+h2. p2ex-hacks
+
+以下のp2ex-hacks-* を全てマージしたもの
+p2ex-hacks-* は全てそれぞれが p2ex-sf(rsk版最新)ベース。
+
+h3. p2ex-hacks-AnchorMatchExpander
+
+p2ex-sf をベースに "thermon":http://github.com/thermon/p2-php/ 版からレスアンカー拡張をピックアップしたもの（オリジナルは本家p2）
+全角数字のアンカーなどに対応。
+
+h3. p2ex-hacks-backlink
+
+p2ex-sf をベースに被参照リンク＆ポップアップを追加したもの。
+書込みにレスが付いている場合、そのレスへのリンクが表示される。
+
+"thermon":http://github.com/thermon/p2-php/ 版から横リスト形式の表示方法をマージ。
+ユーザ設定(read)で表示方法を設定可能。
+
+
+h3. p2ex-hacks-backlink-color
+
+p2ex-hacks-backlink をベースにレス追跡カラーを追加したもの
+
+レスが付いている書込みの本文をダブルクリックすると、その書込みに付いているレス全ての本文に色が付く。さらにレスが付いている場合も連鎖。
+ダブルクリックを続けると色が変化していく（ユーザ設定(read)で設定可能）
+トリプルクリックをすると色が元に戻る。
+
+!http://cloud.github.com/downloads/unpush/p2-php/rep2exSS-rescolor2.png!
+
+h3. p2ex-hacks-coloredId
+
+p2ex-sf をベースにIDカラーリングを追加したもの。
+オリジナルは "rep2でＩＤの背景色変更 - 自由Wiki":http://jiyuwiki.com/index.php?cmd=read&page=rep2%A4%C7%A3%C9%A3%C4%A4%CE%C7%D8%B7%CA%BF%A7%CA%D1%B9%B9
+
+そのスレでのIDの出現数が増えると、IDの背景色が濃くなっていく。色相はID文字列から自動計算。
+特定の出現数を超えた場合に、必死チェッカーとしてIDをブリンクさせることができる（IEとSafariはブリンクに非対応）
+ID横の(出現数)の部分をクリックすると着色をON/OFFできる。ダブルクリックすると強調＆文字着色。さらにダブルクリックし続けると色が変化していく（簡易あぼーん的な感じや、発言に注目したいIDがある場合に使えると思う）
+画面表示時に初めから着色しておく条件を「なし/出現数が設定値以上/出現数が平均値以上/トップ10」から設定できる。画面表示後は、スマートポップアップメニューからも変更できる。
+
+各種機能の有効/無効と設定をユーザ設定(read)から設定できる。
+
+!http://cloud.github.com/downloads/unpush/p2-php/rep2ex-coloredid2.png!
+
+h3. p2ex-hacks-etc
+
+p2ex-sf をベースに、DAT落ちしてるっぽいスレが分かりやすいように、一覧の背景をグレーっぽく
+など細々としたハック。
+
+h3. p2ex-hacks-fixes
+
+バグ修正と思われるハック。ベースは p2ex-sf。
+"thermon":http://github.com/thermon/p2-php/ 版からいろいろ頂いた。
+
+h3. p2ex-hacks-htmlpopup
+
+p2ex-sf をベースに、リサイズ可能HTMLポップアップを本家v1.8.57から移植
+ユーザ設定(read)から選択できる。
+
+h3. p2ex-hacks-iframepopup
+
+p2ex-sf をベースに、HTMLポップアップをクリックでも起動出来るように。
+ユーザ設定(read)からマウスオーバー/クリックを選択可能。
+
+h3. p2ex-hacks-ic2
+
+ベースはp2ex-sf。
+* IC2画像キャッシュ一覧のデフォルトの比較方法を指定出来るように
+* 画像キャッシュ一覧でサムネイルのサイズを選べるように
+
+h3. p2ex-hacks-imepita
+
+p2ex-sf をベースに、imepitaをIC2に対応。
+
+h3. p2ex-hacks-linkNicoNico
+
+"thermon":http://github.com/thermon/p2-php/ 版から「ニコニコ動画のリンク認識を拡大」部分をマージ。
+ニコニコ動画モバイルのURLに対応。
+ベースはp2ex-sf。
+
+h3. p2ex-hacks-linkYouTube
+
+"thermon":http://github.com/thermon/p2-php/ 版から「Youtubeのリンク認識を拡大」部分をマージ。
+ベースはp2ex-sf。
+
+h3. p2ex-hacks-orderlyDivBlock
+
+"thermon":http://github.com/thermon/p2-php/ 版から「ブラウザからの直接コピペに対応」部分をマージ。
+レスのブロック要素の間にポップアップ用のブロックが入らないように、ポップアップ用のブロックをまとめて後ろに配置。
+ベースはp2ex-sf。
+
+h3. p2ex-hacks-spmSearchRes
+
+スマートポップアップメニューに逆参照。
+ベースはp2ex-sf。
+
+h3. p2ex-hacks-wikipedialink
+
+［［単語］］の形式でWikipediaにリンクできるように。
+ユーザ設定で機能選択できる。
+ベースはp2ex-sf。
+
+h2. p2ex-pluswiki-hack
+
+p2ex-pluswiki(p2ex-nightly-1.7.xの途中からフォーク)をunpushが伸ばしたもの。
++Wikiパッチに手直しやハックを加えた状態。
+
 
 h2. obsolete
 
@@ -27,15 +128,16 @@ rskがスレで公開したもの。rep2-1.7.xベース。
 
 unpush がtar玉や書込みからコミットを起こしてましたが、sourceforge(p2ex-sf)がメンテされるようになったのでobsolete。
 
+h3. p2ex-nightly-hack
+
+p2ex-nightly-1.7.xをunpushが伸ばしたもの。
+途中からはp2ex-nightly-1.7.xの代わりにp2ex-sfからマージしていた。
+このブランチに含まれるコミットはハック毎に整理して p2ex-hacks-* に作り直したので、使わないブランチになった。
+
 h3. p2ex-pluswiki
 
 +Wikiパッチ。p2ex-nightly-1.7.xの途中からフォーク。
 このブランチは+Wikiパッチの状態で停止。
-
-h3. p2ex-pluswiki-hack
-
-p2ex-pluswikiをunpushが伸ばしたもの。
-+Wikiパッチに手直しを加えた状態。
 
 h3. p2ex-pluslive
 
