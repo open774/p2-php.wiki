@@ -298,3 +298,7 @@ $ git branch -v
 * p2ex-hacks 034c7da お気にセット非使用時のスレ一覧で★表示がおかしいのを修正
 
 @p2ex-hacks@ ブランチがローカルに出来ました。 @--track@ オプションを付けたので、githubの @p2ex-hacks@ （origin/p2ex-hacks）を追いかける設定になっています。
+
+h2. 補足
+
+gitの使い方をちゃんと知りたい場合は、 "Git入門（http://www8.atwiki.jp/git_jp/）":http://www8.atwiki.jp/git_jp/ なんかがオススメです。
