@@ -9,14 +9,14 @@ rsk版最新(http://svn.sourceforge.jp/svnroot/p2-php/p2ex/trunk)のミラー
 h2. master
 
 以下の p2ex-hacks と p2ex-pluswiki-hack をマージしたもの。
-rsk版最新(p2ex-sf)＋俺変更(p2ex-hacks)＋+Wikiパッチ(p2ex-pluswiki-hack)でマージしていくつもりのブランチ。
+拡張パック最新(p2ex-sf)＋俺変更(p2ex-hacks)＋+Wikiパッチ(p2ex-pluswiki-hack)でマージしていくつもりのブランチ。
 
 以前は p2ex-nightly-hack からもマージしていたので以前のコミットが入り交じっていてやばい。
 
 h2. p2ex-hacks
 
 以下のp2ex-hacks-* を全てマージしたもの
-p2ex-hacks-* は全てそれぞれが p2ex-sf(rsk版最新)ベース。
+p2ex-hacks-* は -全てそれぞれが p2ex-sf(rsk版最新)ベース- 拡張パック090912.1710ベース（p2ex-hacks は拡張パックの最新ベースにするつもり）
 
 h3. p2ex-hacks-AnchorMatchExpander
 
