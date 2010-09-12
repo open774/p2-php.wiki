@@ -34,6 +34,8 @@ p2ex-sf をベースに被参照リンク＆ポップアップを追加したも
 "p2-thermon":http://github.com/thermon/p2-thermon から被参照レスをブロック展開する機能をマージ。
 レスの左側マージン部分をクリックするとブロック表示をトグル、ダブルクリックすると表示を連鎖展開。
 
+!http://cloud.github.com/downloads/unpush/p2-php/backlink_block2.png!
+
 h3. p2ex-hacks-backlink-color
 
 p2ex-hacks-backlink をベースにレス追跡カラーを追加したもの
