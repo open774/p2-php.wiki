@@ -93,6 +93,8 @@ h3. p2ex-hacks-ic2
 !http://cloud.github.com/downloads/unpush/p2-php/giso_test.png!
 
 * スレ表示のヘッダとフッタに、そのスレタイで検索するキャッシュ画像一覧へのリンクと、その時の画像数を表示できるように
+!http://cloud.github.com/downloads/unpush/p2-php/rep2ex_cachecount.png!
+
 * お気にスレからキャッシュ登録した画像に自動でランクを設定できるように（デフォルト無効）
 
 h3. p2ex-hacks-imepita
