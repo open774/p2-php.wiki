@@ -31,6 +31,8 @@ p2ex-sf をベースに被参照リンク＆ポップアップを追加したも
 "thermon":http://github.com/thermon/p2-php/ 版から横リスト形式の表示方法をマージ。
 ユーザ設定(read)で表示方法を設定可能。
 
+"p2-thermon":http://github.com/thermon/p2-thermon から被参照レスをブロック展開する機能をマージ。
+レスの左側マージン部分をクリックするとブロック表示をトグル、ダブルクリックすると表示を連鎖展開。
 
 h3. p2ex-hacks-backlink-color
 
@@ -87,6 +89,9 @@ h3. p2ex-hacks-ic2
 アニメーションGIFをJPEG等に偽装していそうな場合（サーバが送ってきたcontent-typeと実際のファイルのMIMEタイプが異なっていて且つアニGIFだった場合）サムネイルに警告マークを追加する。
 偽装GIFアニメの精神的ブラクラを回避できたらいいなぁという試み。
 !http://cloud.github.com/downloads/unpush/p2-php/giso_test.png!
+
+* スレ表示のヘッダとフッタに、そのスレタイで検索するキャッシュ画像一覧へのリンクと、その時の画像数を表示できるように
+* お気にスレからキャッシュ登録した画像に自動でランクを設定できるように（デフォルト無効）
 
 h3. p2ex-hacks-imepita
 
