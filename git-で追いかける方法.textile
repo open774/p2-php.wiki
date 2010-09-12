@@ -1,0 +1,300 @@
+h2. 準備
+
+どうにかしてgitをインストールします。
+debianやUbuntuなら @aptitude install git-core@ など。
+
+h2. チェックアウト
+
+rep2を設置するディレクトリに移動して、
+@$ cd /var/www/rep2/@
+
+git cloneします。
+@$ git clone git://github.com/unpush/p2-php.git@
+
+p2-php というディレクトリが出来ています。気に入らなければリネームしたり移動したり出来ます。
+
+中身はrep2のツリーと、gitの管理ディレクトリである @.git@ があります。
+
+bc. $ cd p2-php
+ls -1a
+.
+..
+.git
+aas.php
+cli
+conf
+cookie.php
+css
+css.php
+doc
+　略
+
+@.git@ はリポジトリなので消したりしないようにして下さい。
+
+ブランチを見てみます。
+
+bc. $ git branch -v
+* master 29c3d80 Merge branch 'p2ex-hacks'
+
+（ @*@ が付いているブランチは現在チェックアウトしているブランチです）
+とりあえず @master@ ブランチがローカルに出来てます。このブランチはリモートのgithubの @master@ ブランチのクローンになっているので、このまま使うことが出来ます。
+
+h2. 設定とか
+
+h3. 無視リストの設定
+
+dataディレクトリを作ったりすると以下のようになる場合があります。
+
+bc. $ git status
+# On branch master
+# Untracked files:
+#   (use "git add <file>..." to include in what will be committed)
+#
+#       cache/
+#       data/
+#       includes/
+nothing added to commit but untracked files present (use "git add" to track)
+
+@.git/info/exclude@ というファイルに無視してほしいものを書くと無視されるようになります。
+@cache@ と @data@ と @includes@ を無視させるには @.git/info/exclude@ を以下のようにします。
+
+bc. # git-ls-files --others --exclude-from=.git/info/exclude
+# Lines that start with '#' are comments.
+# For a project mostly in C, the following would be a good set of
+# exclude patterns (uncomment them if you want to use them):
+# *.[oa]
+# *~
+/data
+/cache
+/includes
+
+h3. オレ設定をコミットする
+
+まず変更が無い状態なことを確認
+
+bc. $ git status
+# On branch master
+nothing to commit (working directory clean)
+
+いろいろ設定します。
+
+ImageCache2のDSN設定をして以下のように差分が出てるとします。
+
+bc. $ git status
+# On branch master
+# Changed but not updated:
+#   (use "git add <file>..." to update what will be committed)
+#   (use "git checkout -- <file>..." to discard changes in working directory)
+#
+#       modified:   conf/conf_ic2.inc.php
+#
+no changes added to commit (use "git add" and/or "git commit -a")
+
+conf/conf_ic2.inc.php が変更されている様子です。
+
+<pre><code>$ git diff
+diff --git a/conf/conf_ic2.inc.php b/conf/conf_ic2.inc.php
+index 85c1798..5ad608b 100644
+--- a/conf/conf_ic2.inc.php
++++ b/conf/conf_ic2.inc.php
+@@ -18,7 +18,7 @@ $_conf['expack.ic2.general.cachedir'] = "./cache";
+ // 注1: username,password,databaseは実際のものと読み替える。
+ // 注2: MySQL,PosrgreSQLでは予めデータベースを作っておく。
+ // 注3: SQlite3のサポートは実験的なもので、非推奨
+-$_conf['expack.ic2.general.dsn'] = "";
++$_conf['expack.ic2.general.dsn'] = "sqlite:///./cache/imgcache.sqlite";
+
+ // DBで使うテーブル名
+ $_conf['expack.ic2.general.table'] = "imgcache";</code></pre>
+
+こんな感じで設定をしていき、納得いったらコミットします。
+
+bc. $ git commit -a -m '設定など'
+[master d325010] 設定など
+ 1 files changed, 1 insertions(+), 1 deletions(-)
+
+ログを見てみます。
+
+<pre><code>$ git log
+commit d32501010bbd88db11e3e84723f2d5add9476a29
+Author: unpush <unpush@localhost>
+Date:   Mon Aug 24 23:20:39 2009 +0900
+
+    設定など
+
+commit 88fa6a17e5a293a59856257a20a5b8017e396f46
+Author: unpush <unpush@gmail.com>
+Date:   Wed Aug 19 19:33:53 2009 +0900
+
+    画像置換URLが&amp;じゃないと&にマッチしないのを修正
+
+    rep2 part47
+
+    98 ：名無しさん＠お腹いっぱい。：2009/08/19(水) 10:04:12 ID:0tZyG2To0
+        unpushさん
+        imageurlのMatchのところで&で書かないと&と認識しなくなってます
+
+commit c682da410f903330b5b91b4ee70708479c51f0c2
+　略
+</code></pre>
+
+h2. 最新にする
+
+githubのリモートブランチの更新を取り込んでみます。
+
+まず変更が無い状態なことを確認
+
+bc. $ git status
+# On branch master
+# Your branch is ahead of 'origin/master' by 1 commit.
+#
+nothing to commit (working directory clean)
+
+オレ設定のぶん、1 commit ahead なようです。
+変更があったら更にコミットしておきます。
+
+追いかけているリモートブランチからpull
+
+bc. $ git pull --rebase
+From git://github.com/unpush/p2-php.git
+   88fa6a1..29c3d80  master     -> origin/master
+First, rewinding head to replay your work on top of it...
+Applying: 設定など
+
+@--rebase@ を指定しているので、origin/masterから最新を取り込んで、オレ設定がコミットされ直しになりました。
+
+<pre><code>$ git log
+commit 770d2988d084e22273588d00a7c87a94ee6bb54f
+Author: unpush <unpush@localhost>
+Date:   Mon Aug 24 23:20:39 2009 +0900
+
+    設定など
+
+commit 29c3d8022542e7d6a129314015a02cb23b20a293
+Merge: 7b044b0 034c7da
+Author: unpush <unpush@gmail.com>
+Date:   Mon Aug 24 12:46:25 2009 +0900
+
+    Merge branch 'p2ex-hacks'
+
+commit 034c7da584f8b173e3abcf2bc66bf903d9f44940
+Author: unpush <unpush@gmail.com>
+Date:   Mon Aug 24 12:39:44 2009 +0900
+
+    お気にセット非使用時のスレ一覧で★表示がおかしいのを修正
+
+    3c8880765c0044f4adac6ec6371a56ec91685ff8 が不十分だった。
+
+    139 ：名無しさん＠お腹いっぱい。：2009/08/23(日) 22:01:00 ID:gt8qoO1Wi
+        >>unpush氏の
+        お気にセット切り替えをOFFにしてると、お気にスレの一覧で
+        お気にスレマーク★の星がはずれてしまうっす。
+
+commit 7b044b0fe4b91b45e6f0e50fe12d8c4d21b7ec4b
+　略</code></pre>
+
+ログを確認すると、最新の状態にオレ設定がかぶさるようになっています。
+こんな感じで最新に追いつきます。
+
+h4. コンフリクトした場合
+
+自分がいじったのと同じ行が変更された場合、コンフリクトが出てエラーっぽくなります。
+
+コンフリクトした様子
+
+<pre><code>$ git pull --rebase
+remote: Counting objects: 7, done.
+remote: Compressing objects: 100% (4/4), done.
+remote: Total 4 (delta 3), reused 0 (delta 0)
+Unpacking objects: 100% (4/4), done.
+From git://github.com/unpush/p2-php.git
+   29c3d80..ba25d65  master     -> origin/master
+First, rewinding head to replay your work on top of it...
+Applying: test.
+error: patch failed: lib/sb_print.inc.php:275
+error: lib/sb_print.inc.php: patch does not apply
+Using index info to reconstruct a base tree...
+Falling back to patching base and 3-way merge...
+Auto-merging lib/sb_print.inc.php
+CONFLICT (content): Merge conflict in lib/sb_print.inc.php
+Failed to merge in the changes.
+Patch failed at 0001 test.
+
+When you have resolved this problem run "git rebase --continue".
+If you would prefer to skip this patch, instead run "git rebase --skip".
+To restore the original branch and stop rebasing run "git rebase --abort".
+</code></pre>
+
+h5. とりあえず諦める場合
+
+@git rebase --abort@ とやります。
+
+h5. ぶつかったところをどうにかする場合
+
+bc. $ git status
+lib/sb_print.inc.php: needs merge
+# Not currently on any branch.
+# Changed but not updated:
+#   (use "git add <file>..." to update what will be committed)
+#   (use "git checkout -- <file>..." to discard changes in working directory)
+#
+#       unmerged:   lib/sb_print.inc.php
+#
+no changes added to commit (use "git add" and/or "git commit -a")
+
+@lib/sb_print.inc.php@ がぶつかっているようです。自分で編集した憶えもあるはず。
+
+@git mergetool@ とすると vimdiff が立ち上がって３ペインで編集できます。これが一番楽。
+
+普通にそのファイルを開いて解消する方法もあります。
+
+@lib/sb_print.inc.php@ を開くと、以下のような部分が見つかります。
+
+bc. <<<<<<< HEAD:lib/sb_print.inc.php
+                if ($_conf['expack.misc.multi_favs']) {
+                    $favmark = (!empty($aThread->favs[$_SESSION['m_favlist_set']])) ? '★' : '+';
+                    $favdo = (!empty($aThread->favs[$_SESSION['m_favlist_set']])) ? 0 : 1;
+                } else {
+                    $favmark = (!empty($aThread->fav)) ? '★' : '+';
+                    $favdo = (!empty($aThread->fav)) ? 0 : 1;
+                }
+=======
+                $favmark = 'test';
+                $favdo = (!empty($aThread->favs[$_SESSION['m_favlist_set']])) ? 0 : 1;
+>>>>>>> test.:lib/sb_print.inc.php
+
+これがぶつかっている部分です。ここをちゃんと動くように編集したら、そのファイルを追加して、続行します。
+
+bc. $ git add lib/sb_print.inc.php
+$ git rebase --continue
+Applying: test.
+
+h2. 他のブランチを使う場合
+
+オプションを付けるとリモートブランチのリストが出ます。
+
+bc. $ git branch -av
+* master                                        29c3d80 Merge branch 'p2ex-hacks'
+  remotes/origin/HEAD                           -> origin/master
+  remotes/origin/master                         29c3d80 Merge branch 'p2ex-hacks'
+  remotes/origin/p2-sf                          7e18897 for v1.8.56
+  remotes/origin/p2_1x-ic2                      35af222 rep2-1.8.14にImageCache2を移植してみたんだが。
+  remotes/origin/p2_1x-rel-1.8.13               a761c52 ファイルリリース rep2_v1_8_13.zip
+  remotes/origin/p2_1x-rel-1.8.14               54fa31d ファイルリリース rep2_v1_8_14.zip
+  remotes/origin/p2_1x-sf                       1464959 for v1.8.14
+  remotes/origin/p2ex-backlinkhack              fe4fbca 被参照ポップアップ＋レス追跡カラーリング
+  remotes/origin/p2ex-hacks                     034c7da お気にセット非使用時のスレ一覧で★表示がおかしいのを修正
+ 　略
+
+@remotes/origin@以下はリモートブランチですが、情報は全てローカルに取得済みなので、すぐに利用可能です。
+
+もし @p2ex-hacks@ などが良い場合、ローカルにブランチを作って利用します。
+
+bc. $ git checkout --track -b p2ex-hacks origin/p2ex-hacks
+Branch p2ex-hacks set up to track remote branch p2ex-hacks from origin.
+Switched to a new branch 'p2ex-hacks'
+$ git branch -v
+  master     29c3d80 Merge branch 'p2ex-hacks'
+* p2ex-hacks 034c7da お気にセット非使用時のスレ一覧で★表示がおかしいのを修正
+
+@p2ex-hacks@ ブランチがローカルに出来ました。 @--track@ オプションを付けたので、githubの @p2ex-hacks@ （origin/p2ex-hacks）を追いかける設定になっています。
