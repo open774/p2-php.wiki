@@ -22,7 +22,11 @@ h3. p2ex-pluswiki-hack
 
 p2ex-pluswikiをunpushが伸ばしたもの。
 
+----
 
+h3. p2ex-pluslive
+
++Liveパッチ。p2ex-nightly-1.7.xの途中からフォーク。
 
 
 
