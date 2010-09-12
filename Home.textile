@@ -1,39 +1,52 @@
 h1. Welcome to the p2-php wiki!
 
-h2. ブランチの説明
+h1. ブランチの説明
 
 h3. master
 
 p2ex-pluswiki-hackにp2ex-nightly-hackをmergeしてさらに伸ばしたもの
 
-h3. p2ex-nightly-1.7.x
+rsk版最新(p2ex-sf)＋俺変更(p2ex-nightly-hack)＋+Wikiパッチ(p2ex-pluswiki-hack)でマージしていくつもりのブランチ。
 
-rskがスレで公開したもの。rep2-1.7.xベース。
+h3. p2ex-sf
+
+http://svn.sourceforge.jp/svnroot/p2-php/p2ex/trunkのミラー
 
 h3. p2ex-nightly-hack
 
 p2ex-nightly-1.7.xをunpushが伸ばしたもの。
+途中からはp2ex-nightly-1.7.xの代わりにp2ex-sfからマージしています。
+
+rsk版最新に俺変更で追いかけるつもりのブランチ。
+
+h2. obsolete
+
+h3. p2ex-nightly-1.7.x
+
+rskがスレで公開したもの。rep2-1.7.xベース。
+
+unpush がtar玉や書込みからコミットを起こしてましたが、sourceforge(p2ex-sf)がメンテされるようになったのでobsolete。
 
 h3. p2ex-pluswiki
 
 +Wikiパッチ。p2ex-nightly-1.7.xの途中からフォーク。
+このブランチは+Wikiパッチの状態で停止。
 
 h3. p2ex-pluswiki-hack
 
 p2ex-pluswikiをunpushが伸ばしたもの。
-
-----
++Wikiパッチに手直しを加えた状態。
 
 h3. p2ex-pluslive
 
 +Liveパッチ。p2ex-nightly-1.7.xの途中からフォーク。
+パッチを当てたのみです。
 
 h3. p2ex-nightly-master
 
 p2_1xのfor v1.7.27から無理やり分岐。1.8.9 ベース化の途中で停止。
 
-----
-本家
+h2. 本家
 
 h3. p2_1x-rel-1.8.13
 
