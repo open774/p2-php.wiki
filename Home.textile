@@ -4,7 +4,7 @@ h1. ブランチの説明
 
 h2. p2ex-sf
 
-http://svn.sourceforge.jp/svnroot/p2-php/p2ex/trunkのミラー
+rsk版最新(http://svn.sourceforge.jp/svnroot/p2-php/p2ex/trunk)のミラー
 
 h2. master
 
