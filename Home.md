@@ -8,6 +8,6 @@
 
 しばらくは開発ブランチを切らず、このブランチで最新版への更新作業を行う。
 
-# others
+## others
 
-(https://github.com/unpush/p2-php/wiki)を見られたし。
+https://github.com/unpush/p2-php/wiki を見られたし。
