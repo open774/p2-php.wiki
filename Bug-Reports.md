@@ -1,5 +1,3 @@
-Issueにする前のバッファ的なページ。Issueにするか、却下したら消す。
-
 ### [rep2 part53 >>172](http://anago.2ch.net/test/read.cgi/software/1327333606/172)
 
 > 172 ：名無しさん＠お腹いっぱい。 ：sage ：2012/03/17(土) 18:12:38.22 ID:DVlbOagz0  
