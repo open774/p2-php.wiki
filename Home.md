@@ -1,13 +1,13 @@
-h1. Welcome to the p2-php wiki!
+# Welcome to the p2-php wiki!
 
-h1. ブランチの説明
+# ブランチの説明
 
-h2. master
+## master
 
 [unpush/p2-php](https://github.com/unpush/p2-php)をforkし、SourceForgeのリポジトリに代わり、こちらを最新版とする。
 
 しばらくは開発ブランチを切らず、このブランチで最新版への更新作業を行う。
 
-h2. others
+# others
 
 (https://github.com/unpush/p2-php/wiki)を見られたし。
