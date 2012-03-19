@@ -9,7 +9,7 @@ rep2を設置するディレクトリに移動して、
 @$ cd /var/www/rep2/@
 
 git cloneします。
-@$ git clone git://github.com/unpush/p2-php.git@
+@$ git clone git://github.com/rsky/p2-php.git@
 
 p2-php というディレクトリが出来ています。気に入らなければリネームしたり移動したり出来ます。
 
