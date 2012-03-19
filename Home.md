@@ -1,8 +1,8 @@
 # Welcome to the p2-php wiki!
 
-# Pages
+[Bug Reports](Bug Reports) | [Feature Requests](Feature Requests) | [git で追いかける方法](git で追いかける方法)
 
-[Bug Reports](Bug Reports), [Feature Requests](Feature Requests), [git で追いかける方法](git で追いかける方法)
+***
 
 # ブランチの説明
 
