@@ -9,7 +9,7 @@ rep2を設置するディレクトリに移動して、
 @$ cd /var/www/rep2/@
 
 git cloneします。
-@$ git clone git://github.com/rsky/p2-php.git@
+@$ git clone git://github.com/open774/p2-php.git@
 
 p2-php というディレクトリが出来ています。気に入らなければリネームしたり移動したり出来ます。
 
@@ -156,7 +156,7 @@ nothing to commit (working directory clean)
 追いかけているリモートブランチからpull
 
 bc. $ git pull --rebase
-From git://github.com/unpush/p2-php.git
+From git://github.com/open774/p2-php.git
    88fa6a1..29c3d80  master     -> origin/master
 First, rewinding head to replay your work on top of it...
 Applying: 設定など
