@@ -41,35 +41,6 @@ bc. $ git branch -v
 
 h2. 設定とか
 
-h3. 無視リストの設定
-
-dataディレクトリを作ったりすると以下のようになる場合があります。
-
-bc. $ git status
-# On branch master
-# Untracked files:
-#   (use "git add <file>..." to include in what will be committed)
-#
-#       cache/
-#       data/
-#       includes/
-nothing added to commit but untracked files present (use "git add" to track)
-
-@.git/info/exclude@ というファイルに無視してほしいものを書くと無視されるようになります。
-@cache@ と @data@ と @includes@ を無視させるには @.git/info/exclude@ を以下のようにします。
-
-bc. # git-ls-files --others --exclude-from=.git/info/exclude
-# Lines that start with '#' are comments.
-# For a project mostly in C, the following would be a good set of
-# exclude patterns (uncomment them if you want to use them):
-# *.[oa]
-# *~
-/data
-/cache
-/includes
-
-h3. オレ設定をコミットする
-
 まず変更が無い状態なことを確認
 
 bc. $ git status
